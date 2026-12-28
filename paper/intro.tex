@@ -1,0 +1,91 @@
+\section{The question and the results}
+\label{sec:intro}
+
+Gopi's comparison with the limit of majority~\cite[Conjecture~3]{Go} asks how small the noise stability of a halfspace can be. For $X$ uniform on $\{-1,1\}^n$ put
+\[
+ \widehat f(A)=\E\left[f(X)\prod_{i\in A}X_i\right],\qquad
+ S_r(f)=\sum_{A\subseteq\{1,\ldots,n\}} r^{|A|}\widehat f(A)^2,
+ \qquad K=\frac2\pi,\qquad G(r)=K\arcsin r .
+\]
+A halfspace here has the form
+\[
+ f(x)=\sgn(a\cdot x-s),\qquad
+ s\in\R,
+\]
+with the same value $b\in\{-1,1\}$ at every tie $a\cdot x=s$. We assume $|a|^2=\sum_i a_i^2=1$ unless stated otherwise. Gopi's conjecture is $S_r(f)\ge G(r)$ for $0\le r\le1$. The function $G$ is the limit for simple majorities of odd order~\cite[Proposition~5 and Theorem~13]{Go}, \cite[Theorem~5.18]{OD}. Gopi credits the proof of his Theorem~13 to Swagato Sanyal. For the majority limit in Lean see Liew and Schlesinger~\cite{LS}.
+
+\begin{theorem}\label{thm:noise}
+There exists $r_1>0$ such that for every $0<r\le r_1$, every dimension $n$, every unit vector $a$, every real threshold $s$ and either fixed sign on ties,
+\[
+                         S_r(f)>G(r).
+\]
+\end{theorem}
+
+The first interval comes from a uniform bound at level one. Call $a$ \emph{strict} if $a\cdot x\ne0$ for all cube points $x$. Write
+\[
+ F(a)=\E|a\cdot X|,\qquad
+ W(a)=\sum_i\big(\E[\sgn(a\cdot X)X_i]\big)^2,\qquad
+ \beta(a)=\sum_i a_i^4 .
+\]
+In expressions involving a non-strict form without a specified tie rule, $\sgn 0=0$. Write $|a|$ for the Euclidean norm and $h=\max_i |a_i|$ for a unit normal.
+
+\begin{theorem}[Gap]\label{thm:gap}
+For each $\eps>0$ there exists $c_\eps>0$ such that in every dimension
+\[
+ W(a)\ge K+c_\eps
+\]
+for every strict unit vector $a$ with $|a_i|\ge\eps$ for some $i$.
+\end{theorem}
+
+\begin{theorem}[Stability]\label{thm:stab}
+There exists $c>0$ such that in every dimension and for every strict unit vector $a$,
+\[
+                         W(a)\ge K+c\,\beta(a).
+\]
+\end{theorem}
+
+Section~11 of~\cite{P4} asks for the largest such $c$. Theorem~\ref{thm:stab} establishes that a positive $c$ exists. The regular case, with $c=10^{-7}$ when all $|a_i|\le1/3000$, is Theorem~1.3 of~\cite{P2}, following~\cite{P1}. We do not determine the best constant for all strict unit vectors.
+
+At $r=1/2$, the result of~\cite{HalfNoise} gives $S_{1/2}(f)\ge1/3+(5/8)^n/6$ for every affine halfspace. We keep part of a sum of squares in that proof and use the resulting margin to control a whole interval.
+
+\begin{theorem}[The central interval]\label{thm:half}
+For $|r-1/2|\le10^{-22}$ we have $S_r(f)>G(r)$ for every real vector $a$, including $a=0$, every threshold $s$ and either fixed sign on ties. If $a$ is a strict unit vector and $s=0$, then throughout this interval
+\[
+                 S_r(f)\ge G(r)+10^{-11}\beta(a).
+\]
+\end{theorem}
+
+\begin{theorem}[The central margin]\label{thm:center}
+For a unit vector $a$ and $s=0$, including ties with either fixed sign,
+\[
+                 S_{1/2}(f)\ge \frac13+\frac{\beta(a)}{51\,539\,607\,552}.
+\]
+\end{theorem}
+
+The argument for these two theorems is in Section~\ref{sec:interval}. It uses the compact-range estimates of~\cite{N} and the argument at one half of~\cite{HalfNoise}. It is independent of the weight proof of~\cite{P4}.
+
+A sufficiently large coefficient gives a comparison on the whole interval.
+
+\begin{theorem}[Dominant coefficient]\label{thm:mass}
+Let $a$ be strict, with no normalization required. Suppose that for some $i$,
+\[
+                   19\sum_j a_j^2\le29a_i^2 .
+\]
+Then $f(x)=\sgn(a\cdot x)$ satisfies $S_r(f)\ge G(r)$ for $0\le r\le1$, strictly for $0<r<1$. Both conclusions also hold for a function whose odd lift $(x_0,x)\mapsto x_0f(x_0x)$ has such a strict homogeneous representation.
+\end{theorem}
+
+Section~\ref{sec:mass} uses two tests on the remaining coordinates. One keeps the quadratic terms of a threshold sign. The other subtracts part of its linear projection before using a three-vector estimate.
+
+\subsection{Background}
+Benjamini, Kalai and Schramm~\cite[Remark~3.7]{BKS} proposed a finite-dimensional comparison of squared influences with majority. The bound $K$ for the sum of the Fourier weights on levels zero and one is Conjecture~5.3 of O'Donnell~\cite{OD}, described in the notes there as folklore. See also~\cite{DDS,FW} for the attribution to~\cite{BKS}.
+
+The finite noise comparison $S_r(f)\ge S_r(\Maj_n)$ fails in every odd dimension $n\ge5$. Gopi~\cite[pp.~16--17, Theorem~11]{Go} gives examples for small positive $r$. See also Jain~\cite{Jain} and Biswas and Sarkar~\cite{BS}. For mean-zero halfspaces, Kamath, Kumar and Manurangsi~\cite[Theorems~9 and~10]{KKM} give nearly matching bounds on the range of correlations. Gopi's Conjecture~3 compares instead with the limit $G(r)$. For the mean-zero version in odd dimension see~\cite[Conjecture~1]{KKM}.
+
+At the other end of the correlation interval, write $\alpha=(1-r)/2$ for the probability of independently flipping each coordinate. Benjamini, Kalai and Schramm~\cite[Theorem~1.8 and Question~3.1]{BKS} and Peres~\cite{Peres} studied the probability of a change in the halfspace. Shmalo~\cite[Theorem~1.1]{Shmalo} obtained the sharp leading constant, with upper bound $(2/\pi)\sqrt\alpha+O(\alpha^{3/5})$. The author's first noise paper~\cite[Theorems~1.1 and~1.2]{N} proves the strict comparison with $G$ on an interval $[r_0,1)$ for all halfspaces with unit normal and on $(0,1)$ for unit normals with sufficiently small entries. Corollary~\ref{cor:middle} restricts any failure to intermediate correlations outside the central interval and to normals with a large entry. Theorem~\ref{thm:mass} also rules out the dominant representations just described. We do not settle Gopi's conjecture in full.
+
+Gopi~\cite[Section~3.4]{Go} related the comparison near zero to the Fourier weight problem. For the weight bound in all dimensions see Gotsman and Linial~\cite{GL}, De, Diakonikolas and Servedio~\cite{DDS}, Fang and Wang~\cite{FW}, Eriksson~\cite{Er}, nakanoh~\cite{Na} and the author's~\cite{P3,P4}. For small entries see Matulef, O'Donnell, Rubinfeld and Servedio~\cite{MORS}, \cite[Theorem~5.16]{OD} and~\cite{P1,P2}. Theorem~1.1 of~\cite{P4} gives weight strictly above $K$ on levels zero and one together for every halfspace. The problem here is to retain a common gain as the number of bits varies, even if only one coefficient is bounded away from zero.
+
+\subsection{What is used from the weight proof}
+Sections~\ref{sec:select}--\ref{sec:large} describe only the changes to the weight argument and should be read with~\cite{P4}. This paper uses the proof of the two lemmas of~\cite[Section~2]{P4}. The first locates integer vectors near $a$ when $F(a)$ is small. The second uses tests on the ties of the integer form. Section~\ref{sec:select} increases the cutoff in the first lemma. Sections~\ref{sec:blocks} and~\ref{sec:large} increase the target in the second, with a loss depending on the squared length of the integer vector. Section~\ref{sec:finish} bounds this length in terms of a single entry of $a$.
+
+The ingredients of~\cite{P4} include the two-direction test and matchings of Eriksson~\cite[Lemmas~4--7]{Er}, the balanced-slice inequality of Ivanisvili and Xie~\cite[Theorem~3]{IX}, a bound allowing an independent sign sum due to Nichols~\cite[Lemma~6]{Ni} and the first-moment inequality of Szarek~\cite{Sz}. The trigonometric estimates use the extremal functions of Littmann and Carneiro~\cite{Ca}, following Ganelius~\cite{Ga}, and the weighted means method of Haagerup~\cite{Haa}. For the periodic correction see Ky and Dang~\cite[Supplement]{KD} and Eriksson~\cite{Er2}. The searches on sorted coefficients follow Eriksson~\cite[Section~6]{Er} and Nichols~\cite[Appendix~A]{Ni}. The numerical certificates of~\cite{P4} are used unchanged.

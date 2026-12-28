@@ -1,0 +1,21 @@
+import JointStatement
+
+/-! Specification for the comparator only. No proof imports this file. -/
+namespace Joint
+open Real
+
+axiom verifiedGap : gap (2/π)
+axiom verifiedNearZero : nearZero (2/π)
+axiom verifiedFourthGain : fourthGain (2/π)
+axiom verifiedNearHalf : nearHalf (1/10^22)
+axiom verifiedCenterGain : centerGain (1/51539607552)
+axiom verifiedStrictGain : strictGain (1/10^22)
+axiom verifiedRemaining : remaining (1/10^22)
+axiom verifiedEndpoint : ¬ nearHalf (1/2)
+axiom verifiedParity : ¬ allSigns (1/10^22)
+
+axiom verifiedMass : allCorrelations (2/π)
+axiom verifiedInterior : interior (2/π)
+axiom verifiedLift : liftedDominant (2/π)
+
+end Joint

@@ -1,0 +1,54 @@
+\section{From a gap to an interval of correlations}\label{sec:noise}
+
+For fixed $r>0$ all summands of $S_r$ are nonnegative. In particular, for $v$ arbitrary and $r\ge0$,
+\begin{equation}\label{eq:first}
+ rW(v)\le S_r\bigl(\sgn(v\cdot x)\bigr)
+\end{equation}
+by retaining the singletons. The two estimates needed to use this observation are as follows.
+
+\begin{lemma}\label{lem:asin}
+If $0<r\le1/2$, then $\arcsin r\le r+r^3$.
+\end{lemma}
+\begin{proof}
+Put $u=r+r^3$. Then $0<u\le1$ and $u^3=r^3(1+r^2)^3\le4r^3$. Hence $\sin u>u-u^3/6\ge r$.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+Let $\delta>0$ and suppose that the bound $W(v)\ge K+c$ holds for all strict unit vectors in all dimensions with an entry of absolute value at least
+\[
+                     \eps=\frac{\delta}{\sqrt{1+\delta^2}} .
+\]
+Let $|a|=1$, with some $|a_i|\ge\delta$, and let $s$ satisfy $a\cdot x\ne s$ on the cube. Then $W((-s,a))\ge K+c$.
+\end{lemma}
+\begin{proof}
+The vector $(-s,a)$ is strict. Its squared length is $1+s^2$. If $|s|\ge\delta$, the threshold coordinate after normalization has magnitude at least $\eps$. If $|s|<\delta$, the coordinate coming from $a_i$ has magnitude at least $\eps$. Positive scaling preserves the sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noise} from Theorem~\ref{thm:gap}]
+Take $\delta>0$ from the compact-range theorem of~\cite[Theorem~1.3(ii)]{N} at $R=1/2$. Thus the desired strict comparison holds for every $0<r\le1/2$ whenever $|a_i|\le\delta$ for all $i$. Take $c>0$ from Theorem~\ref{thm:gap} at the $\eps$ of Lemma~\ref{lem:lift}. The following choice works for both cases.
+\begin{equation}\label{eq:r}
+                         r_1=\min\{1/2,\sqrt{c/2}\}.
+\end{equation}
+
+It remains to handle the case $|a_i|>\delta$ for some $i$. Move the threshold to $s'$ off the finitely many values of $a\cdot x$, in the direction that preserves the prescribed tie sign. With an additional independent sign $x_0$, the odd lift is
+\[
+        x_0f(x_0x)=\sgn(a\cdot x-s'x_0).
+\]
+By Gopi's lift comparison~\cite[Proposition~12]{Go}, in the form of~\cite[Section~2]{N}, the stability of the lift is at most $S_r(f)$ for $0\le r\le1$. Indeed the lift $f^*$ satisfies
+\[
+            S_r(f^*)=\frac{1+r}{2}S_r(f)-\frac{1-r}{2}S_{-r}(f),
+\]
+and $S_r(f)+S_{-r}(f)\ge0$ by pairing the terms of each degree. By~\eqref{eq:first} and Lemma~\ref{lem:lift},
+\[
+                  S_r(f)\ge rW((-s',a))\ge r(K+c).
+\]
+Since $Kr^2\le c/2<c$, Lemma~\ref{lem:asin} gives $G(r)<r(K+c)$.
+\end{proof}
+
+\begin{corollary}\label{cor:middle}
+Suppose the strict comparison holds for every halfspace on $0<r\le r_1$ and on $r_0\le r<1$, and for every halfspace with all $|a_i|\le\delta_0$ on $0<r<1$. If a halfspace satisfies $S_r(f)\le G(r)$ at some $0<r<1$, then $r_1<r<r_0$, $|r-1/2|>10^{-22}$ and some $|a_i|>\delta_0$.
+\end{corollary}
+\begin{proof}
+The three hypotheses exclude the endpoint intervals and the small-entry case. Theorem~\ref{thm:half} excludes the closed central interval.
+\end{proof}
+The hypotheses hold with $r_1>0$, $r_0<1$ and $\delta_0>0$ by Theorem~\ref{thm:noise} and~\cite[Theorems~1.1 and~1.2]{N}. The regularity cutoff $\delta_0$ for the whole interval need not be used in~\eqref{eq:r}.

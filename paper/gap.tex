@@ -1,0 +1,31 @@
+\input{style}
+\newcommand{\rate}{\operatorname{rate}}
+\newcommand{\Lv}{\mathcal L}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\title{Noise stability and Fourier weight of halfspaces}
+\author{Shrish Premkrishna}
+\date{27 December 2026}
+\subjclass[2020]{Primary 06E30; Secondary 60E15, 60G50, 68V20}
+\keywords{halfspace, linear threshold function, Fourier weight, noise stability, Rademacher sum, Lean}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+\newif\ifdraft
+\draftfalse
+\begin{document}
+\begin{abstract}
+Gopi asked whether the noise stability of every halfspace on the discrete cube is at least $(2/\pi)\arcsin r$ for $0\le r\le1$. We prove strict inequality on two intervals independent of the dimension. The first is $0<r\le r_1$ for an absolute $r_1>0$ and any unit normal. The second is $|r-1/2|\le10^{-22}$ for arbitrary weights. Both allow any threshold and either fixed sign on ties. For a strict homogeneous sign with unit normal $a$, we obtain two quantitative bounds. Its first-level Fourier weight is at least $2/\pi+c\sum_i a_i^4$ for an absolute $c>0$, and throughout the second interval its stability exceeds the Gaussian value by at least $10^{-11}\sum_i a_i^4$. For every strict homogeneous sign with one squared coefficient at least $19/29$ of the total squared norm, we prove the comparison on $[0,1]$, strictly on $(0,1)$. The proofs are formalized in Lean.
+\end{abstract}
+\maketitle
+\ifdraft
+\begin{center}\fbox{\parbox{.9\textwidth}{\small\textbf{Private draft.} Independent checks of the combined proof and the literature review are pending.}}\end{center}
+\fi
+\input{intro}
+\input{noise}
+\input{selection}
+\input{blocks}
+\input{large}
+\input{finish}
+\input{interval}
+\input{dominant}
+\input{formal}
+\input{bib}
+\end{document}

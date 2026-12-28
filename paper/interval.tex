@@ -1,0 +1,123 @@
+\section{The interval around one half}\label{sec:interval}
+
+The first step is a margin proportional to $\beta=\sum_i a_i^4$ at the center. To move away from the center we bound the derivative of the difference from $G$ in terms of the difference itself and $\beta$. Both estimates will be used for strict homogeneous signs before passing to affine signs.
+
+\subsection{A sum of squares at the center}
+\begin{proof}[Proof of Theorem~\ref{thm:center}]
+Write $f$ for the sign at threshold zero for a unit normal, with the prescribed tie value. A coordinate of magnitude $h$ gives $S_{1/2}(f)\ge h^2/2$. Indeed $\sum_i a_i\widehat f(\{i\})=F(a)\ge h$, so use Cauchy--Schwarz and retain the singletons. This suffices if $h^2>4/5$ since $\beta\le1$.
+
+Assume $h^2\le4/5$. Take independent $Z_i$ with probabilities $1/8,3/4,1/8$ at $-1,0,1$. Write $\sigma=\sgn(a\cdot Z)$ with $\sgn 0=0$ here, and put $v(0)=-1/3$, $v(\pm1)=1$. For $i\ne j$ set
+\[
+ M_{ij}=\E[v(Z_i)Z_j\sigma],\qquad
+ T_i=\sum_{j\ne i} a_j Z_j,\qquad
+ m_i=\E[|T_i|\one_{\{|T_i|\le |a_i|\}}].
+\]
+The bound with the squared distance retained in~\cite{HalfNoise} gives
+\begin{equation}\label{eq:rows}
+ S_{1/2}(f)\ \ge\ \frac13+\frac16(5/8)^n+\sum_i\sum_{j\ne i}M_{ij}^2 .
+\end{equation}
+In the tensor calculation of~\cite{HalfNoise}, the one-coordinate vectors are $(1/2,x/4,0)$ for a bit $x$ and $\Pr(Z_i=z)(1,z,v(z))$ for a letter $z\in\{-1,0,1\}$, with weights $(1,2,1)$. The bound retains half the squared distance between the two transforms. Keep the coordinate with third entry at $i$, second at $j$ and first elsewhere. The transform of $f$ there is zero and that of $\sigma$ is $M_{ij}$. The weight $2$ cancels the factor $1/2$. The ordered pairs give distinct indices. Averaging over $Z_i$ gives
+\[
+ -8\sum_{j\ne i}a_j M_{ij}
+ =\E\big[T_i\big(2\sgn T_i-\sgn(T_i+a_i)-\sgn(T_i-a_i)\big)\big]\ge m_i .
+\]
+This includes $|T_i|=|a_i|$.
+
+Call $i$ good if, with $d=|a_i|$, the other entries of magnitude at most $d$ have squared sum at least $d^2/4$. Good indices account for at least $\beta/3$ of the fourth sum. To see this, if any index fails, take a failing one of largest magnitude $d$. The entries of magnitude at most $d$, including that index, have squared sum $L<5d^2/4\le1$. A larger entry therefore exists, so $d^2\le1/2$ and $L\le2(1-L)$. The fourth sum on this set is at most $d^2L$, that on its complement at least $d^2(1-L)$, and the complement consists of good indices.
+
+For every good $i$ we claim
+\begin{equation}\label{eq:moment}
+                     m_i\ge d^2/16384 .
+\end{equation}
+Take $d>0$, the zero case being immediate. Split $T_i=U+V$ on disjoint sets of indices so that $\Pr(d/8\le|U|\le d)\ge1/8$. A single entry of magnitude in $[d/2,d]$ works. Otherwise accumulate smaller entries up to the first crossing of $d^2/4$ in squared sum. The resulting sum $q$ of squares lies in $[d^2/4,d^2/2]$. Use $\E U^2=q/4$, $\E U^4\le q^2/4$ and
+\[
+ d^2u^2-u^4-d^4/64\le(d^4/4)\one_{\{d/8\le |u|\le d\}}.
+\]
+For the complement, $\Pr(|V|\le d/16)\ge d/64$. In fact $V$ has the law of the difference of two independent copies of the corresponding sum with $Z_j$ replaced by signs $\pm1/2$, positive with probability $(2+\sqrt2)/4$. The second moment of the difference is at most $1/4$. There is thus a choice of one copy giving a center about which the mean squared distance is at most $13/50$. The interval of radius one about that center has mass at least $37/50$. Partition this interval into at most $33/d$ cells of diameter at most $d/16$. Cauchy--Schwarz on the cell probabilities gives the claimed collision bound. On the two indicated events at least one of $U+V,-U+V$ has magnitude in $[d/16,d]$. Pairing $U$ and $-U$ proves~\eqref{eq:moment}.
+
+By the projection on the row above and Cauchy--Schwarz, every good row now contributes at least $a_i^4/17\,179\,869\,184$ to~\eqref{eq:rows}. Summing proves the theorem.
+\end{proof}
+
+\subsection{Moving the correlation}
+Let $a$ be a strict unit vector, $P=a\cdot X$ and $f=\sgn P$. Write
+\[
+ D(t)=S_{t^2}(f)-G(t^2),\quad I=[2/3,3/4],\quad t\in I .
+\]
+We record the two estimates needed for the proof, with their constants.
+\begin{align}
+ h\le 10^{-43},\quad 2/5\le r\le3/5
+   &\ \Longrightarrow\ S_r(f)\ge G(r)+10^{-9}\beta ,\label{eq:reg}\\
+ \beta\ge10^{-172},\quad t\le18/25
+   &\ \Longrightarrow\ |D'(t)|\le30006D(t)+66\,000\,000\,000\beta .\label{eq:diff}
+\end{align}
+
+For~\eqref{eq:reg} we use the compact comparison of~\cite{N} with explicit derivative bounds. In the notation of its proof the derivative constant is $10^7$ and the replacement constant is $66\cdot10^7$. The product of the resulting loss constant with $10^{-43}$ is at most $7\cdot10^{-9}$. The gain $2\kappa(\sqrt{W(a)}-\kappa)$ is at least $10^{-8}\beta$ and carries a factor $r/\sqrt{1-r^2}\ge r$, while the loss is at most $7\cdot10^{-9}r\beta$. The differentiation is given in \texttt{Near.Jets} and the estimates are combined in \texttt{Near.Regular}. We omit the differentiation here.
+
+For~\eqref{eq:diff} let $T_t$ be the noise operator of~\cite{N}, with kernel $\prod_i(1+t x_i y_i)$ relative to uniform measure. Put $u=T_t f$ and let $N$ act by summing half the difference of a function and its flip in each coordinate. Thus $N$ is symmetric and positive semidefinite, $t\partial_t u=Nu$ and $\E u^2=S_{t^2}(f)$. Use the smooth sign of~\cite{N},
+\[
+ Q(z)=K\int_0^\infty\frac{\sin(wz)}w e^{-w^2/2}\,dw,\qquad
+ H_t(x)=Q(tx/\sqrt{1-t^2}),\qquad g=H_t(P).
+\]
+Primes on $H_t$ denote spatial derivatives. Define
+\[
+ J=t\partial_t g=-H_t''(P)/t^2=P H_t'(P)-H_t''(P),\quad
+ V=Ng-J,\quad e=u-g .
+\]
+The point of using $e$ is that $t\partial_t e=Ne+V$ and the two bounds on the forcing term are
+\begin{equation}\label{eq:force}
+             |V|\le100\sqrt\beta,\qquad |\E gV|\le1200\beta .
+\end{equation}
+Taylor expansion on each edge through order two gives the first bound using $\sum_i|a_i|^3\le\sqrt\beta$. One more term gives
+\[
+ \left|V-\tfrac23 Z H_t'''(P)\right|\le800\beta,\qquad Z=\sum_i a_i^3X_i .
+\]
+For $q$ of Lipschitz constant $L$, averaging each bit with its flip gives $|\E Zq(P)|\le L\beta$. Apply this with $q=H_tH_t'''$, for which $L=356$ suffices. The spatial derivatives through orders $3,5,7$ are bounded respectively by $16,100,1200$ on $I$ by the Gaussian derivative recurrence.
+
+\emph{The energy of the error.} Suppose $\beta\ge10^{-172}$ and set
+\[
+ E=\E e^2+10000\beta,\qquad A=\E eNe.
+\]
+Then $10^{-172}\le E\le10^5$. Differentiating and using~\eqref{eq:force} gives
+\[
+             tE'\ge2A-2E,\qquad t(A'-(A/E)E')\ge-E .
+\]
+For the second inequality use the squares of $Ne-(A/E)e$ and $Ne-(A/E)e+V$. Thus $(A/E)'\ge-2$. If $A/E>10000$ at some $t\le18/25$ in $I$, apply the mean value theorem to $\log E$ from $t$ to $3/4$. At the intermediate point $A/E>9999$, so $(\log E)'\ge19000$. This contradicts the bounds on $E$ since $\log 10\le3$. Hence $A\le10000E$ up to $18/25$.
+
+\emph{Three comparisons.} With $B=t^2G'(t^2)$, we use
+\begin{equation}\label{eq:pairs}
+\begin{aligned}
+ E&\le D(t)+2\,100\,000\beta,\\
+ |\E uJ-B|&\le1\,000\,000\beta,\qquad
+ |\E gJ-B|\le3\,200\,000\beta .
+\end{aligned}
+\end{equation}
+Here are details of the error estimates. Write $\E_\gamma$ for standard Gaussian expectation, with argument $x$. For $j=0,2$ the conditional interpolation of~\cite{N} gives
+\[
+ \left|\E u H_t^{(j)}(P)-t^{-j}\E f H_{t^2}^{(j)}(P)\right|\le360000\beta.
+\]
+Indeed for $0\le z\le1$ put $b^2=1-t^2+t^2(1-t^2)(1-z^2)$, $b>0$. Average
+\[
+ (t/b)^j Q^{(j)}\big((t^2P+tz(a\cdot Y-tP))/b\big)
+\]
+over $Y$ with kernel $T_t$ at $X$ and call the result $L_j(z)$. In \texttt{Near.Transport} the derivative differs from $-z^2t(1-t^2)ZL_{j+3}(0)$ by at most $132000\beta$. The signed average $|\E fZL_{j+3}(0)|$ is at most $224000\beta$. Indeed for $k=j+3$ put $q=H_{t^2}^{(k)}$, so $L_k(0)=t^{-k}q(P)$. Apply the flip bound to $\sgn(x)(q(x)-q(0))$ using $|q'|\le1200$. For the constant term use $|q(0)|\le100$, $|\E fZ|\le268\beta$ from the first-level estimate in~\cite{N}, and $t^k\ge1/8$. The mean value theorem and symmetry of $T_t$ give the displayed comparison.
+
+The Stein estimates of \texttt{Near.Comparison} and \texttt{Near.Tests} replace $P$ by a Gaussian in $H_t H_t^{(j)}$ with error at most $1\,280\,000\beta$, and in $\sgn(x)H_{t^2}^{(j)}(x)$ with error at most $11000\beta$. In the signed test subtract the linear term of $H_{t^2}^{(j)}$ first and use the absolute first moment estimate for that term. At $j=0$ both Gaussian averages equal $G(t^2)$ by~\cite{N}. This gives $|\E ug-G(t^2)|\le400000\beta$ and the first line of~\eqref{eq:pairs} by expanding $e^2$. At $j=2$ the identities used are
+\[
+ \E_\gamma H_t H_t''=-t^4 G'(t^2),\qquad
+ \E_\gamma\sgn(x)H_{t^2}''(x)=-t^6 G'(t^2).
+\]
+The first follows by differentiating the Gaussian square average and the second by integrating the scaled Gaussian density against $|x|$. Substitution gives the second line of~\eqref{eq:pairs}.
+
+By symmetry of $N$,
+\[
+ \tfrac t2 D'(t)=\E uNu-B=A+2\E eV+\E gV+2\E uJ-\E gJ-B .
+\]
+Use $|\E eV|\le E$, $0\le A\le10000E$, \eqref{eq:force} and~\eqref{eq:pairs}. The absolute value of the right side is at most $10002D(t)+22\,000\,000\,000\beta$. Since $2/t\le3$, this proves~\eqref{eq:diff}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+For the strict unit case put $t=\sqrt r$, $s=\sqrt{1/2}$. Both lie in $[2/3,18/25]$, with $|s-t|\le10^{-22}$. If $\beta<10^{-172}$ then $h\le10^{-43}$, so~\eqref{eq:reg} applies. Otherwise take the maximum $M$ of $D$ on the segment from $s$ to $t$. By Theorem~\ref{thm:center} and $G(1/2)=1/3$, $M\ge\beta/51\,539\,607\,552$. The mean value bound from a maximizer to $t$ gives
+\[
+ D(t)\ge M-10^{-22}(30006M+66\,000\,000\,000\beta)\ge10^{-11}\beta.
+\]
+The fourth sum of a unit vector is positive. A strict homogeneous form can be normalized by positive scaling. For any affine form shift the threshold off ties with the sign unchanged, then take the strict odd lift of Section~\ref{sec:noise}. Its stability is at most that of the original form. This last argument requires no normalization of the original weights.
+\end{proof}

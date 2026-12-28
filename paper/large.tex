@@ -1,0 +1,154 @@
+\section{The other blocks}\label{sec:large}
+
+For the rest of the list the estimates of~\cite[Section~5]{P4} use either a normalized comparison of first moments, an integer comparison after squaring, or a test by conditioning on the sums in equal-weight groups. We give the changes to the comparisons. The integer certificates are those of~\cite{P4}.
+
+\begin{lemma}[Radial test at the higher level]\label{lem:radial}
+Let $d>0$, $0\le s\le t$ and suppose that
+\begin{align*}
+ Y&\le C\cdot v+\E[|V|\one_{H=0}]\qquad (v\perp k,\ |v|=1),\\
+ \sqrt{(d+t^2)\Lv(d)}&<M+tY .
+\end{align*}
+If $Y\le0$ whenever the block has no tie, then it is stable at $s$.
+\end{lemma}
+\begin{proof}
+For a nonzero perturbation this is~\eqref{eq:test}. At zero perturbation the block itself must be strict. In that case $\sqrt{d\Lv(d)}<M$ and the test against $H$ alone suffices.
+\end{proof}
+
+\subsection{The normalized target}
+Use the normalizing factor of~\cite[(5.4)]{P4},
+\[
+                 N=\sqrt{\pi d/2},\qquad
+                 \E_1 Z=N\E[Z\one_{H=0}].
+\]
+This mean includes the probability of the ties.
+
+\begin{lemma}\label{lem:target}
+For a nonzero integer vector $k$ of mass $d$ and $t\ge.1$,
+\begin{equation}\label{eq:target}
+                N\sqrt{(d+t^2)\Lv(d)}\le d+t^2/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The square of the left side is
+\[
+       d(d+t^2)+\frac{\pi}{2}(d^2+dt^2)\rate(d).
+\]
+Since $d\ge1$ and $\pi\le4$, the second term is at most $2(1+t^2)10^{-16}$. The square on the right contains $t^4/4$ in addition to $d(d+t^2)$. This covers the second term since $t^2\ge.01$.
+\end{proof}
+
+Here are the uses of Lemma~\ref{lem:target} in Proposition~5.3 and the scalar test of~\cite{P4}. All restrictions in the rows of Table~3 there are retained, including the extra condition (5.21) in the row for intermediate ratios.
+
+\emph{One frequency.} For rows 1 to 4 use $t=.70$. In the notation of~\cite[(5.4)--(5.5)]{P4}, take $z>0$ and $J,B\ge0$ such that $\E_1\cos(zV)\le J$ and $NC\cdot v\ge-B$ for every unit $v\perp k$. Use
+\[
+                     NY=\frac{Np-J}{.725z}-B .
+\]
+The trigonometric minorant in (5.4) supplies the first hypothesis of Lemma~\ref{lem:radial}. When $p=0$ the right side is nonpositive. The combined lower estimate for $NM+.70Np/(.725z)$ uses the baseline $d-.251$. Thus the comparison in (5.5) requires a gain greater than $.496+.70J/(.725z)+.70B$ above this baseline. The four ranges of odd multiplicities and their tables are unchanged. For the scalar test on individual blocks in Section~5.6 there, use the computed $M,p$ and the bound on the drift in place of the uniform estimates. The required normalized target is again $d+.245$.
+
+\emph{Two or no odd entries.} In row 5 with a tie, the projected pair from~\cite[(5.2)]{P4} gives a null direction. For the odd-pair test with $d\ge800$ the bound for the square of its ratio to $H$ off the ties is $.64$. The null test uses $t=.85$ and $.49(1+.64t^2)\le t^2$. Now the required gain is $.251+.85^2/2=.61225$. For every unit $u$ perpendicular to $k$ and to the null direction, the merged-block estimate of~\cite[Section~5.4]{P4} gives
+\[
+              .725\cdot1.3\,\E_1|U|\ge Np-1.06\cdot.481,\qquad U=u\cdot X.
+\]
+This gives the same scalar expression for $NY$ with $z=1.3$ and $J=1.06\cdot.481$. The no-tie estimate for the sparse cases with $d\ge400$, including row 6, uses $t=.70$ and $NY=-.85$. The first-moment comparison there also uses~\eqref{eq:target}. If all entries are even and $k/2$ is a block, the argument instead passes to smaller mass.
+
+\emph{Two frequencies.} Row 7 uses $t=.70$, $2.1\le R\le4.2$. With $Q=\sum k_i^2(k_i^2-1)^2$, let $J,J'$ be upper bounds for $\E_1\cos(zV)$ at $z=.6,2.05$ respectively, valid for every unit $v\perp k$, and take $.519y\le1.2-J-.2J'$. The rounded lower bound on the slope in the formal proof is
+\[
+       NY=y-1.16R/d-.00005-(.365\sqrt Q/d+.0006).
+\]
+The two-frequency estimate gives the terms before the parentheses, and the drift bound gives the rest. The lower bound on $p$ excludes a tie-free block here. With~\eqref{eq:target} the sufficient comparison remains
+\[
+            (.710-y)d+.365\sqrt Q+5<.116(R-1)d .
+\]
+This is the comparison used in the proof of~\cite[Proposition~5.3, row~7]{P4} and in the finite tests using that row.
+
+\emph{Small ratios.} Row 8 uses the pair argument of~\cite[Section~5.5]{P4}. Its input at the higher level is a lower bound on $Np$, positive tie probability and a number $y$ such that, for every perpendicular unit $u$,
+\begin{equation}\label{eq:light}
+ N\sqrt{(d+.70^2)\Lv(d)} < NM+.70(N C\cdot u+y).
+\end{equation}
+Here is the comparison in detail. Put $b=\max_i|k_i|$, $l=R-1$. In this row $d\ge400$, $b\ge3$ and $l\le1.1$. For $c>0$ with $c^2\le d-b^2$ and $r\in\R$ write
+\[
+ D_k(r,c)=\frac{\sqrt{\sum_i(k_i^3-rk_i)^2}}{3d}
+             +\frac{.4\sqrt{d}\sqrt{\sum_i k_i^{10}}}{c^5}.
+\]
+The $r$ here is a coefficient of the projection in the drift estimate. The estimates used in~\cite[Section~5.5]{P4}, before the choice of projection, are
+\begin{align*}
+ NM&\ge d-.251+.0814l-.00002,\\
+ Np&\ge 1-(1+l)/(2d)-.00002,\\
+ |N C\cdot u|&\le D_k(r,c)+.00002.
+\end{align*}
+Thus for a positive lower bound on $Np$ at most the second right side, the remaining condition is
+\[
+       .49602-.0814l+.70\big(D_k(r,c)+.00002\big)<.70y .
+\]
+Indeed substitution makes the right side of~\eqref{eq:light} greater than $d+.245$, and Lemma~\ref{lem:target} bounds the left side by that same number.
+
+To see why this suffices, suppose stability at $.70$ fails. There is a nonzero perturbation, since the block has ties. Normalize it to $v$. Strictness gives $V\ne0$ on the ties, and~\eqref{eq:test} at $t=.70$ compared with~\eqref{eq:light} gives
+\begin{equation}\label{eq:low}
+               \E_1[\sgn(V)U]<y
+\end{equation}
+for each test direction used in the pair argument. More precisely, the formal sufficient condition on a perpendicular unit $u$ is that, for some $0<b'\le c'$,
+\[
+             .70\,|b'U-c'V|\le(c'-b')|H|\qquad (H\ne0).
+\]
+It includes $u=v$, hence $\E_1|V|<y$.  The pair argument of~\cite[Section~5.5]{P4} then excludes this failure.
+
+\subsection{Integer comparisons}
+The finite comparisons are in the proof of~\cite[Proposition~5.4]{P4}. The direct test, the direct test with an auxiliary sum, the drift test without ties and the comparison after merging a pair all have a final check against
+\[
+                    K_*=\frac{2\cdot10^{14}}{314159265358979}.
+\]
+For example, write the mean as $m/b$, the tie probability as $z/b$, the test length as $r/T$ and the lower bound on the slope as $(z/b)y/T$, with $b,T>0$. In the direct test the integer conditions are
+\begin{align*}
+             mT^2+rzy&>0,\\
+       2\cdot10^{14}(dT^2+r^2)(bT)^2
+           &<314159265358979(mT^2+rzy)^2 .
+\end{align*}
+Dividing through gives the strict scalar comparison at $\Lv(d)$ whenever $\Lv(d)\le K_*$. In particular~\eqref{eq:level} suffices. The matrix identities and the comparisons of individual rows in the quartic test~\cite[(5.3)]{P4} concern the proposed slope and do not contain the target level.
+
+In the auxiliary test the slope is the checked budget divided by $bT^2$ at length $.70$. In the drift test the slope bound is $-u/(Tb)$ at the length specified in thousandths. For the merged pair the slope bound is $p y/T-v/(Tb)$, using $p$ for the original tie probability. Each comparison checks positivity before squaring and uses the same $K_*$. In the pair reduction it is the absolute moment on the merged ties that is transferred. The final comparison uses the mass of the original block.
+
+\subsection{The exact square in the pair test}
+There is a different issue when proving~\eqref{eq:light} for an individual block. The check called \texttt{lightGuard} in \texttt{TestLightGuard} uses the exact square $d(d+.49)$, with no $t^4/4$ left over. Instead the needed gain comes from the integer approximation to $\pi$ used in a different line of the check.
+
+\begin{lemma}\label{lem:light}
+Let $d\ge1$, $T>0$, $q=10m+7(y-v)>0$ and
+\[
+                    d(100d+49)T^2<q^2 .
+\]
+Then
+\begin{equation}\label{eq:exact}
+ \sqrt{\pi d/2}\sqrt{(d+.49)\Lv(d)}
+              <\frac mT+3.5\cdot10^{-16}d+.70\,\frac{y-v}{T}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $B=q/(10T)$. Then $B^2>d(d+.49)$ and $B\ge d$. As in Lemma~\ref{lem:target}, the left square in~\eqref{eq:exact} exceeds $d(d+.49)$ by at most $2\cdot1.49\cdot10^{-16}$. This is less than the cross term in $(B+3.5\cdot10^{-16}d)^2$.
+\end{proof}
+
+To apply the lemma, let $M=a/b\ge0$ be the exact block mean with $b>0$. The lower check on $m$ is
+\[
+                2\cdot10^{14}(mb)^2
+                     \le314159265358979\,d(aT)^2 .
+\]
+Since $314159265358979\le(1-4\cdot10^{-16})^2\,10^{14}\pi$, this implies
+\begin{equation}\label{eq:pi}
+                   m/T\le(1-4\cdot10^{-16})NM .
+\end{equation}
+By Szarek's inequality~\cite{Sz}, $M\ge\sqrt d/\sqrt2$, so $NM\ge.875d$. Consequently $NM$ covers both $m/T$ and the additional $3.5\cdot10^{-16}d$ in~\eqref{eq:exact}. The upper drift check gives $-v/T\le N C\cdot u$ for every perpendicular unit $u$. Thus~\eqref{eq:light} holds with $y/T$ in place of $y$. The lower check on the tie probability is unchanged.
+
+This supplies~\eqref{eq:low} in the finite pair tests as well. When the auxiliary test is used with the pair test, a failure also implies the upper bound on the conditional absolute moment from that auxiliary test. Indeed, violation of this upper bound would give the radial slope certified by the auxiliary test, whose scalar comparison has just been checked at $K_*$. This is the additional input in the combined test of~\cite[Section~5.6]{P4}.
+
+\subsection{Events and the end of the list}
+In the event test of~\cite[Section~5.6]{P4}, the lower bound on the correlation after summing over the group sums has the form $A+Bc+C'|c|$ for a parameter $c$. The check gives $A>0$, $|B|\le C'$ and
+\[
+                    63662(d+t^2)<100000 A^2 .
+\]
+Thus the minimum needed here is covered at every level at most $.63662$. This handles all 29 event rows, independently of the perturbation and of the free coordinates.
+
+\begin{lemma}[Contacts]\label{lem:contacts}
+If $|a|=1$, $a$ is strict and $k$ is a contact of $a$ on the list, then $W(a)>\Lv(d)$.
+\end{lemma}
+\begin{proof}
+Use the induction on mass in~\cite[Proposition~5.4]{P4}. Lemma~\ref{lem:smallblocks} handles entries of absolute value at most two. For larger entries the uniform comparisons and the finite tests above preserve the hypotheses of every case in Tables~3 and~5 of~\cite{P4}. Their coverage checks use only the profile, parity, mass, ratio and radius. The two exceptional profiles outside the ratio bound are included. The block $(3,3)$ rescales to a flat pair and $(3,3,2)$ uses the no-tie drift comparison.
+
+For the scaling step, suppose $k=\lambda l$ with $\lambda\ge1$. If $l$ is stable at $s'$ and $0\le s\le\lambda s'$, divide the perturbation by $\lambda$. The sign is unchanged and $\rate(|k|^2)\le\rate(|l|^2)$. In particular the reduction to $k/2$ when this is a block uses radius $.35$ for an original radius $.70$. The case of odd half-sum goes to the no-tie test. Reflections preserve the mass and transport the entire perturbation. This completes the proof of stability for the list. Finally use the error vector in~\eqref{eq:score} and invariance under positive scaling.
+\end{proof}

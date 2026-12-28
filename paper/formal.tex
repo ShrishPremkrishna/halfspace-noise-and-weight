@@ -1,0 +1,14 @@
+\section{Formal verification}
+The definitions in \texttt{JointStatement.lean} use mathlib alone. The file \texttt{JointCheck.lean} matches the six theorems, including both parts of Theorem~\ref{thm:half}, and Corollary~\ref{cor:middle} to these definitions. It also checks two boundaries of the statement. Radius $1/2$ would include $r=1$, and two-bit parity rules out the same comparison for all Boolean signs. The proofs use Lean~4~\cite{Lean} version 4.37.0-rc2 with mathlib~\cite{mathlib} at \texttt{0c200c9b54}. Of the twelve declarations, nine cover Theorems~\ref{thm:noise}--\ref{thm:mass}, one covers the conditional Corollary~\ref{cor:middle} and two cover the boundary tests. All report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The weight proof has many theorems that pass an implication on to smaller cases. In the present argument these implications have different conclusions. The program in \texttt{Gap/Copy.lean} follows the dependencies of the proofs in~\cite{P4}. It restates declarations affected by the changed predicates, using the replacements proved in this paper at the steps where arithmetic enters. For example the predicate for selection now uses the hypothesis of Lemma~\ref{lem:selection}. A statement about integer data alone can be reused. The resulting proof terms are submitted to the Lean kernel.
+
+To apply Corollary~\ref{cor:middle} we cite the results of~\cite{N} near $r=1$ and for small entries on $(0,1)$. Their proofs are outside this build.
+
+The two source libraries share module names. The build renames the part of~\cite{N} needed for the compact range and the dominant coefficient test. At their point of use the definitions of signs, forms and means agree by definitional equality. The file \texttt{claims.md} gives a concordance and \texttt{REPLAY.md} describes the build.
+
+\section*{Note on AI assistance}
+AI systems found the proofs, wrote the Lean formalization and the programs, searched the literature and wrote this paper (Anthropic Claude and OpenAI Codex). Lean has checked the formal proofs. No person has checked the arguments or the agreement of the text with the Lean statements. As of 27 December 2026, neither nanoda nor con-leche has verified this twelve-statement version. The altered-statement test is also pending.
+
+% SEARCH: replace the next sentence with the date and scope of the release-day search.
+The literature search was not exhaustive.

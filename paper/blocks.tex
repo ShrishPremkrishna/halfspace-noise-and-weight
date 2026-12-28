@@ -1,0 +1,116 @@
+\section{One bound for every number of free coordinates}\label{sec:blocks}
+
+Write $H=k\cdot X$, $M=F(k)$, $p=\Pr(H=0)$ and $C=\E[X\sgn H]$. The zeros of $k$ are the \emph{free coordinates}. Their number is unrestricted, and a perturbation may use all of them. For $w\perp k$, $0<|w|\le s$, write $w=\rho v$ with $|v|=1$ and $V=v\cdot X$. Suppose $k+w$ is strict and put $f=\sgn(H+\rho V)$. A switch is a point with $H\ne0$ and $f\ne\sgn H$.
+
+\subsection{Where the quantifiers enter}
+For $|u|=1$, $u\perp k$, put $U=u\cdot X$. We use the following sufficient condition from \texttt{Half.Switch} of~\cite{P4}. Suppose $\rho\le R_0\le t$ and, for some $0<b\le c$,
+\[
+       R_0|bU-cV|\le(c-b)|H|\qquad (H\ne0).
+\]
+Then
+\begin{equation}\label{eq:test}
+ \sqrt{(d+t^2)W(k+w)}
+       \ \ge\ M+t\bigl(C\cdot u+\E[fU\one_{H=0}]\bigr).
+\end{equation}
+Indeed on a switch the hypothesis gives $(H+tU)\sgn H\le0$. Hence the product with $f$ can only increase there, and Cauchy--Schwarz gives the upper bound for the correlation with $H+tU$. For the radial test $u=v$, take $R_0=\rho$ and $b=c=1$. Every $t\ge\rho$ is allowed and the term on ties is $\E[|V|\one_{H=0}]$.
+
+In the mixed blocks below the key is to bound the parenthesis from below by $Y$ for a suitable test. The scalar comparison involving $Y$ must be strict \emph{before} the number of free coordinates is specified.
+
+\begin{lemma}\label{lem:room}
+If $A>0$ and $\sqrt{AK}<B$, then
+\[
+                 c=\frac{B^2-AK}{2A}>0,\qquad
+                 \sqrt{A(K+c)}<B .
+\]
+\end{lemma}
+\begin{proof}
+Here $B>0$ and $A(K+c)=(AK+B^2)/2<B^2$.
+\end{proof}
+
+\begin{lemma}[Mixed blocks]\label{lem:mixed}
+Fix $\ell\ge1$ and an even $m\ge2$. Let $s$ be the listed radius for $(2^\ell,1^m)$. There exists $c>0$ such that for every $q\ge0$, every unit $v$ perpendicular to $k=(2^\ell,1^m,0^q)$ and every $0<\rho\le s$ with $k+\rho v$ strict,
+\[
+                         W(k+\rho v)>K+c .
+\]
+\end{lemma}
+
+\begin{proof}
+The three tests at the ends of the argument in~\cite[Section~4]{P4} all use the strict comparison
+\begin{equation}\label{eq:mixed}
+          \sqrt{(4\ell+m+t^2)K}<M+tY.
+\end{equation}
+Use Lemma~\ref{lem:room} with $A=4\ell+m+t^2$, $B=M+tY$. For the two-group mean $M$ we use~\cite[Section~4]{P4}. In each case the bounds on the test direction are unchanged. Here are the three places where it matters that $Y$ and $t$ are chosen independently of $q$.
+
+\emph{Radial test.} The lower bound is on
+\[
+               C\cdot v+\E[|V|\one_{H=0}]
+\]
+for every perpendicular unit vector, including the free part. The estimate on this expression precedes the application of~\eqref{eq:test}. The first term and the on-tie moment may depend on $v$. Only their common lower bound enters~\eqref{eq:mixed}.
+
+\emph{Null direction.} Here there is a tie and a fixed perpendicular unit direction $e$ such that $E=e\cdot X$ satisfies $E^2\le\lambda H^2$ everywhere, with $\lambda>0$. A direction on the two groups is extended by zeros. Write $v=\alpha e+\gamma u$ with $u\perp e$, $|u|=1$ and $\gamma>0$, possible since $V$ is nonzero on ties. For $t\ge0$ with
+\[
+                      .49(1+\lambda t^2)\le t^2
+\]
+use the argument of~\cite[Lemma~3.1(iii)]{P4} up to radius $.70$. It requires $C\cdot u+\E[|U|\one_{H=0}]\ge Y$ for every unit $u\perp k,e$. In the resulting scalar comparison the level enters only inside the square root in~\eqref{eq:mixed}. Thus Lemma~\ref{lem:room} gives a uniform increase here too.
+
+\emph{Tilt.} For even group sizes let $I$ denote the sum of the bits in the group of twos. Up to sign the direction used in~\cite[Section~4]{P4} is
+\[
+              E=\sqrt{\frac{4\ell+m}{\ell m}}
+                      \left(I-\frac{2\ell}{4\ell+m}H\right).
+\]
+Orient it so that $\alpha=v\cdot e\ge0$. For small $\alpha$ the radial estimate applies. On the remaining range the test takes cosine $\min(\alpha,.85)$ with $e$, using the normalized perpendicular remainder of $v$ for the other direction. The off-tie condition for the tilt is $s|E|\le.85|H|$, which involves only the two groups. At the radial endpoint no such condition is needed. More precisely, let $A$ be the lower bound on the radial slope of the oriented group direction and $B\ge0$ the common lower bound on the remainder term of~\cite[Lemma~3.1(ii)]{P4}. On the tilt range the bound for the slope is $wA+\sqrt{1-w^2}B$ with $w=\min(\alpha,.85)$. The common zero of the two group sums precludes $v=e$ by strictness. For a split at $\alpha_0$ ($0$ or $.65$ in these applications) the hypotheses used are a radial lower bound $Y$ for $0\le\alpha<\alpha_0$ and the two inequalities
+\[
+ Y\le\alpha_0 A+\sqrt{1-\alpha_0^2}B,\qquad
+ Y\le .85A+.5267B .
+\]
+Concavity and $.5267\le\sqrt{1-.85^2}$ give the same $Y$ throughout the tilt range. The hypothesis for the perpendicular remainder includes every free part.
+
+The case split is that of~\cite[Section~4]{P4}. Take $m=2$ first. For $m\ge4$ and $\ell=1$ split at $m=4,6,8,10$ and $m\ge12$. Next take $m=4$ and $\ell\ge2$. In the remaining range $m\ge6$, the two branches for $\ell=2$ meet at $m=60$. For $\ell\ge3$ use the upper range and finite cases of the matrix test. The proofs in \texttt{Gap/Mixed.lean} carry the uniform conclusion through these splits.
+
+A decrease of the allowed radius preserves any one constant that works at the larger radius. Formally, the predicate used in these case distinctions refers to a chosen constant for the profile and radius. To be precise, define $g$ for each profile and radius by choosing a positive constant if one exists and setting $g=0$ otherwise. The predicate used in the case distinctions asserts, for every admissible $(q,v,\rho)$, both $g>0$ and $W>K+g$. A proof of a uniform bound gives this predicate. Conversely if the predicate holds and $g$ is positive, use $g$. If $g$ is zero there can be no admissible triple, and the constant $1$ suffices. Thus even a case distinction made after introducing $q$ cannot change the constant.
+\end{proof}
+
+\subsection{The rate}
+For an integer $n\ge0$ put $p_n=2^{-n}\binom n{\lfloor n/2\rfloor}$. The following definition includes some unused terms, so that it agrees also for odd indices with the formal definition. Write
+\[
+ \mathcal U=\{.726,\sqrt{.51},.72041,.71736,.71544\},\qquad
+ T(n,\mu)=p_n^2(n+\mu^2).
+\]
+Let $A(n,\mu)=(T(n,\mu)-K)/2$ if $T(n,\mu)>K$, and $1$ otherwise. Put
+\[
+ B(j)=\frac12\left(\frac{((2j+1)p_{2j})^2}{2j+1+.35^2}-K\right).
+\]
+For $\ell,m\ge0$ let $D(\ell,m)$ be a chosen positive constant as in Lemma~\ref{lem:mixed} if one exists, and $1$ otherwise. Here the radius function on all pairs uses the seven exceptions in Section~\ref{sec:select} and $.70$ elsewhere. Take
+\begin{align}
+ b_j&=\min\left\{B(\lfloor j/2\rfloor),\ \min_{\mu\in\mathcal U} A(j,\mu),\
+        \min_{0\le\ell\le j}D(\ell,(j-4\ell)_+)\right\},\label{eq:bj}\\
+ \rate(d)&=\min\left\{\frac{10^{-16}}{\max(1,d)^2},\
+                     \min_{0\le j\le\lfloor d\rfloor} b_j\right\},
+ \qquad \Lv(d)=K+\rate(d) \qquad (d\ge0).\label{eq:rate}
+\end{align}
+The indices of both minima over counts are integers and $x_+=\max(x,0)$.
+
+\begin{lemma}\label{lem:rate}
+The rate is positive and nonincreasing. For $d\ge1$ it is at most $10^{-16}/d^2$. For every $d\ge0$,
+\begin{equation}\label{eq:level}
+             \Lv(d)\le\frac{2\cdot10^{14}}{314159265358979}<.63662 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The strict Wallis comparison for an odd number of twos in~\cite[Section~4, no ones]{P4} gives $B(j)>0$. The other terms in~\eqref{eq:bj} are positive by definition. All minima are finite, and increasing $d$ retains every previous index. For~\eqref{eq:level} use $\pi>3.14159265358979323$ and $\rate(d)\le10^{-16}$.
+\end{proof}
+
+Call a block \emph{stable at $s$} if for every $w\perp k$ with $|w|\le s$ and $k+w$ strict one has $W(k+w)>\Lv(d)$.
+
+\begin{lemma}\label{lem:smallblocks}
+Every flat block is stable at $.714$. For blocks with entries of absolute value at most two, the finite rows of the list and the large-mass clause of the list give stability at their listed radii.
+\end{lemma}
+\begin{proof}
+For a flat block of even size $n$, the proof in~\cite[Section~3]{P4} uses $M=np_n$ and $C=p_n k$. A test satisfying the switch condition at $\mu\ge.714$ with $\E[fU\mid H=0]\ge\mu$ gives $W\ge T(n,\mu)$ by~\eqref{eq:test}. Where $K<T(n,\mu)$, definition~\eqref{eq:bj} gives $\Lv(n)<T(n,\mu)$ for $\mu\in\mathcal U$. Thus failure at level $\Lv(n)$ implies exactly the strict deficit used in the slice argument. Its thresholds are $.726$ for four bits, $.72041,.71736,.71544$ for six, eight and ten, and $\sqrt{.51}$ from twelve on. The slice and free-coordinate estimates of~\cite[Lemma~3.2 and Section~3.1]{P4} therefore apply unchanged.
+
+The other tests for two and four bits use the hypothesis $W<.63662$ in the formal proof. To see why the same reduction works, normalize the perturbed vector, reflect signs and sort. These operations preserve $W$ and can only improve the score against the sorted absolute block. If $W\le\Lv(d)$, then $W<.63662$, $F^2\le W$ and every coordinate has magnitude at most $F<.80$. These are the size hypotheses of the two-bit comparison and the joint test in the four-bit case. The score cap~\eqref{eq:score} is closed, so the argument also covers the boundary.
+
+For $\ell$ twos alone, divide by two. If $\ell$ is even the resulting flat radius is at most $.35$. If $\ell=2j+1$ is odd, the correlation with the sign of the unperturbed odd flat gives the lower bound $((2j+1)p_{2j})^2/(2j+1+.35^2)$ of~\cite[Section~4]{P4}. The term $B(j)$ handles this case. In both cases $\rate(4\ell)\le\rate(\ell)$.
+
+Finally, a mixed block with $\ell\ge1$ and even $m\ge2$ has ties, so a strict perturbation has positive length. Use Lemma~\ref{lem:mixed} and the term with $j=4\ell+m$ in~\eqref{eq:bj}. The finite radii are bounded by the corresponding profile radii. For $d\ge162$ none of the seven smaller radii occurs.
+\end{proof}

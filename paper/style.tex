@@ -1,0 +1,46 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,alltt,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Noise stability and Fourier weight of halfspaces},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{|#1|}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{K}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Maj}{Maj}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+
+\newread\revisionfile
+\openin\revisionfile=../lean/WEIGHT_REVISION
+\begingroup\endlinechar=-1
+\global\read\revisionfile to \weightcommit
+\endgroup
+\closein\revisionfile
+\def\shortrevision#1#2#3#4#5#6#7#8#9\stoprevision{#1#2#3#4#5#6#7#8}
+\newcommand{\weightref}{\href{https://github.com/ShrishPremkrishna/halfspace-two-over-pi/tree/\weightcommit}{commit \texttt{\expandafter\shortrevision\weightcommit\stoprevision}}}

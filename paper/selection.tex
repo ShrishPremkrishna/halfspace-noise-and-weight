@@ -1,0 +1,55 @@
+\section{Selecting integer vectors with a higher cutoff}\label{sec:select}
+
+Write $\kappa=\sqrt K$. A \emph{block} $k$ is a nonzero integer vector of even coordinate sum. Its mass and ratio are
+\[
+             d=\sum_i k_i^2,\qquad R=\frac1d\sum_i k_i^4.
+\]
+For a unit vector $a$, a \emph{contact} at radius $s\ge0$ means
+\begin{equation}\label{eq:score}
+ a\cdot k>0,\qquad d^2\le(a\cdot k)^2(d+s^2).
+\end{equation}
+Equivalently $a$ is the positive normalization of $k+w$ with $w\perp k$ and $|w|\le s$, by~\cite[(2.3)]{P4}. The error vector is $w=da/(a\cdot k)-k$. Signs, permutations and any number of zero entries are allowed.
+
+Use the list of~\cite[Table~1]{P4} throughout. A flat block has entries of absolute value at most one and radius $.714$. The other blocks of ratio at most eight have radius $.70$ with seven exceptions. In the notation $(\ell,m)$ for $\ell$ twos and $m$ ones in absolute value, the exceptional radii are
+\[
+\begin{array}{c|ccccccc}
+(\ell,m)&(1,4)&(1,6)&(2,6)&(1,8)&(2,8)&(5,4)&(7,4)\\
+\hline
+s&.60&.60&.60&.654&.675&.66&.69 .
+\end{array}
+\]
+Also include $(3,3)$ and $(3,3,2)$, now written as vectors, at radius $.60$. The formal list has a flat clause, a clause for $d\ge162$ and $R\le8$ at radius $.70$, and a table of multiplicities for entries of absolute value at most five. The list admits every smaller nonnegative radius for the same profile.
+
+\begin{lemma}[Selection]\label{lem:selection}
+Let $|a|=1$ and $|a_i|<.80$ for all $i$. If
+\[
+                    F(a)<\kappa+10^{-10}\beta(a),
+\]
+then $a$ has a contact on the list.
+\end{lemma}
+
+\begin{proof}
+Put $h=\max_i|a_i|$ and $b=\sqrt{\beta(a)}$. Reflections and permutations preserve $F$ and $\beta$ and transport the contacts, so sort the absolute values in descending order. The proof of Lemma~S in~\cite{P4} uses three estimates. In each case it suffices to see what remains in the last comparison under the assumption of no contact.
+
+\emph{Small entries, $h\le.20$.} Proposition~6.2 and Section~7 of~\cite{P4} bound $(F(a)-\kappa)/b^2$ from below. Use the frequency cutoff $2.75$, the distance cutoff $1.245$ and the splitting parameter $.7$. The contribution from the origin before truncation is at least $\kappa/12$. The cost of the clusters in Table~6 of~\cite{P4}, summed as there, is at most $.037\kappa$. The other costs are the far part, truncation at $2.5$, and the kernel correction. With the rounded bounds of the formal proof their sum, including the clusters, satisfies
+\begin{equation}\label{eq:A}
+ .037\kappa+.00169+.000001+\frac{\kappa}{3(2.75)^2}
+                 +10^{-10}\ \le\ \frac{\kappa}{12}.
+\end{equation}
+Indeed $1/(3(2.75)^2)=16/363$ and $\kappa\ge.797$. Thus the same bounds give the required increase. The costs in~\eqref{eq:A} are in units of $(F-\kappa)/b^2$, before dividing by $\kappa$.
+
+\emph{Intermediate entries, $.20<h<.55$ and $b\le.33$.} For the credit use Proposition~6.2 of~\cite{P4} with $\Pi_0$ in place of $\Pi$, less the floor in (8.1) there. The integral extends over all $z>0$. Only the cosine product is set to zero for $z>1/(2h)$, so the Gaussian tail remains. We measure both credit and excess before division by $\kappa$. The remaining excess is summed on a chain of cells. Proposition~8.1 there bounds the excess by a budget using a potential. In units of $\kappa$ the budget in a box is $C/10^7$ for an integer $C\ge0$. Write $O$ and $U$ for the integer lower bound on the origin and upper bound on the floor, in units of $\kappa/10^9$, on one subinterval of the credit computation.
+
+The certificate for the box uses a \emph{strict} comparison $100C<O-U$ on every subinterval. Hence $100C+1+U\le O$, including when $C=0$. In the units of~\eqref{eq:A} this gives
+\begin{equation}\label{eq:B}
+    \mathrm{credit}\ \ge\ \kappa(C/10^7+10^{-9}),\qquad
+    \mathrm{excess}\ \le\ \kappa C/10^7 .
+\end{equation}
+Under the hypotheses of the box the excess bound applies in the absence of a contact. All the conditions on rows, edges and the potential in~\cite[Proposition~8.1]{P4} stay the same. The covering and the checks of the 176 boxes of Proposition~8.2 there therefore apply. Subtraction in~\eqref{eq:B} gives more than $10^{-10}$.
+
+\emph{The two trees.} For $h\ge.55$ use the tree with no condition on $b$. For $h<.55$ and $b>.33$ use the tree with $b\ge.33$, since $h\ge b$. These are the two parts of~\cite[Proposition~9.2]{P4}. A leaf reached by a possible vector without a contact must pass a cosine test. The integer comparison requires at least $.797887$ before the error $.000002$ of~\cite[Proposition~9.1]{P4}. Thus
+\begin{equation}\label{eq:C}
+                    F(a)\ge .797885>\kappa+10^{-10}.
+\end{equation}
+Since $\beta(a)\le1$, this again contradicts the hypothesis. The tests rejecting inconsistent boxes and the test on $b$ in the second tree above do not depend on the first-moment cutoff. The same splits and the same leaves prove the assertion.
+\end{proof}
