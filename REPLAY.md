@@ -88,4 +88,4 @@ The following executable hashes identify the external verification tools on this
 | nanoda_bin | `f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778` |
 | con-leche | `dc922ec3445aa87a3938adff9c4fa5c0c5bca06bc8efa3f18946a36d295f9545` |
 
-As of 27 December 2026, neither nanoda nor con-leche has verified this twelve-statement version. The altered-statement test is also pending.
+On 29 December 2026 the independent checkers nanoda and con-leche accepted the proof of all twelve statements with everything it uses, and con-leche refused the altered statement.

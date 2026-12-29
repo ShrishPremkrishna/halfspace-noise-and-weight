@@ -26,7 +26,7 @@ The [one-half paper](https://github.com/ShrishPremkrishna/halfspace-noise-half/t
 
 ## Verification
 
-Lean checked all twelve joint targets with only `propext`, `Classical.choice` and `Quot.sound`. As of 27 December 2026, neither nanoda nor con-leche has verified this twelve-statement version. The altered-statement test is also pending.
+Lean checked all twelve joint targets with only `propext`, `Classical.choice` and `Quot.sound`. On 29 December 2026 the independent checkers nanoda and con-leche accepted the proof of all twelve statements with everything it uses, and con-leche refused the altered statement.
 
 Run `python3 check.py` for exact arithmetic and source checks, and `make pdf` to typeset the paper. [REPLAY.md](REPLAY.md) explains the Lean build, the independent specifications and the two external checkers. The weight argument builds on [Every halfspace has Fourier weight more than 2/π on degrees 0 and 1](https://github.com/ShrishPremkrishna/halfspace-two-over-pi/tree/10e8360b06c85a1f6429d9067019b78d89164671), 27 December 2026. [WEIGHT_REVISION](lean/WEIGHT_REVISION) pins the same commit for the build.
 
