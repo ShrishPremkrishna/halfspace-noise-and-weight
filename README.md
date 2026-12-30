@@ -22,7 +22,7 @@ Theorem 1.6 also gives both comparisons for a function whose odd lift $(x_0,x)\m
 
 The [one-half paper](https://github.com/ShrishPremkrishna/halfspace-noise-half/tree/c32ec60ea26d19b53437c354c1252acc3ceaa76b) proves $S_{1/2}(f)\ge1/3+(5/8)^n/6$ for arbitrary affine halfspaces. The [first noise paper](https://github.com/ShrishPremkrishna/halfspace-noise-stability/tree/fc1d8cf31119dade6875449fc20848c3ebf56053) proves strict comparison for unit normals near one and for unit normals with sufficiently small entries throughout $0<r<1$.
 
-**Open here.** Corollary 2.3 leaves intermediate correlations outside the central interval for unit normals with a large entry. Theorem 1.6 also excludes the dominant representations above. The full conjecture and the optimal constant in Theorem 1.3 remain unresolved here. We give no numerical value for $r_1$, $c$ or $c_\varepsilon$.
+**Open here.** Corollary 2.3 leaves intermediate correlations outside the central interval for unit normals with a large entry. Theorem 1.6 also excludes the dominant representations above. The full conjecture and the optimal constant in Theorem 1.3 remain unresolved here. The full conjecture is now proved in [Noise stability of halfspaces at every correlation](https://github.com/ShrishPremkrishna/halfspace-every-correlation), December 29, 2026; the optimal constant stays open. We give no numerical value for $r_1$, $c$ or $c_\varepsilon$.
 
 ## Verification
 
